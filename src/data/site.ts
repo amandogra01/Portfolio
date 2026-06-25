@@ -12,7 +12,7 @@ export const siteConfig = {
   headline:
     "Frontend developer and UI/UX designer. Certified in modern web development with a strong background in business and operations.",
   about: `I completed professional training in frontend development and UI/UX design, including multiple freeCodeCamp certifications. Before tech, I worked for 6 years across program management, sales, and hotel operations at Home Fresh Ltd, Investors Clinic, and Young Monk. That experience helps me understand users, communicate clearly, and deliver work on time.`,
-  resumeUrl: "/resume.pdf",
+  resumeUrl: "/dogra_cv.pdf",
   profileImage: "/profile.png",
   linkedinUrl: "https://www.linkedin.com/in/aman-dogra-a24609265",
 } as const;
