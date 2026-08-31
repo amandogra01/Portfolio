@@ -12,7 +12,7 @@ export default function StructuredData() {
     email: siteConfig.email,
     sameAs: [
       "https://www.linkedin.com/in/aman-dogra-a24609265",
-      "https://github.com/amandogra",
+      "https://github.com/amandogra01",
     ],
     knowsAbout: [
       "Frontend Development",

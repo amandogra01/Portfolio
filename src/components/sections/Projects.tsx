@@ -5,6 +5,8 @@ import {
   Banknote,
   LayoutTemplate,
   Rocket,
+  Quote,
+  Languages,
   type LucideIcon,
 } from "lucide-react";
 import { projects } from "@/data/projects";
@@ -18,6 +20,8 @@ const iconMap: Record<string, LucideIcon> = {
   banknote: Banknote,
   layout: LayoutTemplate,
   rocket: Rocket,
+  quote: Quote,
+  languages: Languages,
 };
 
 const projectOrbs = [
@@ -38,7 +42,7 @@ export default function Projects() {
         <SectionHeading
           label="Projects"
           title="Things I've built"
-          description="Live, working demos hosted right here on this site — not just links out to a repo."
+          description="Live, working demos hosted right here on this site, not just links out to a repo."
         />
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

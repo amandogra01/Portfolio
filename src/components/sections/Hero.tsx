@@ -85,7 +85,7 @@ export default function Hero() {
       <div className="relative z-10 flex w-full flex-col items-center pt-32 pb-16 lg:pt-0">
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           {/* Text Content */}
-          <div className="order-2 lg:order-1">
+          <div>
             {/* Headline with word animation */}
             <motion.h1
               ref={headlineRef}
@@ -148,7 +148,7 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="order-1 flex justify-center lg:order-2 lg:justify-end"
+            className="flex justify-center lg:justify-end"
           >
             <div className="relative">
               {/* Glow ring */}

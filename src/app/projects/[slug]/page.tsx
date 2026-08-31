@@ -7,6 +7,8 @@ import {
   Banknote,
   LayoutTemplate,
   Rocket,
+  Quote,
+  Languages,
   type LucideIcon,
 } from "lucide-react";
 import { projects } from "@/data/projects";
@@ -18,6 +20,8 @@ const iconMap: Record<string, LucideIcon> = {
   banknote: Banknote,
   layout: LayoutTemplate,
   rocket: Rocket,
+  quote: Quote,
+  languages: Languages,
 };
 
 const detailOrbs = [

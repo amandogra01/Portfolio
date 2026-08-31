@@ -2,21 +2,16 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  Send,
-  UserRound,
-  Code2,
-  Mail,
-  CheckCircle,
-} from "lucide-react";
+import { Send, Mail, CheckCircle } from "lucide-react";
 import { siteConfig, socialLinks } from "@/data/site";
 import SectionHeading from "@/components/ui/SectionHeading";
 import MagneticButton from "@/components/ui/MagneticButton";
 import AmbientBackground from "@/components/ui/AmbientBackground";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 
 const socialIconMap = {
-  linkedin: UserRound,
-  github: Code2,
+  linkedin: LinkedinIcon,
+  github: GithubIcon,
   email: Mail,
 };
 
@@ -116,11 +111,15 @@ export default function Contact() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="glass flex h-11 w-11 items-center justify-center rounded-xl transition-all duration-300 hover:border-accent/30 hover:text-accent"
+                      className="glass group flex h-12 w-12 items-center justify-center rounded-xl text-text-secondary transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:text-accent"
                       aria-label={link.name}
+                      title={link.name}
                       data-cursor="hover"
                     >
-                      <Icon size={18} />
+                      <Icon
+                        size={20}
+                        className="transition-transform duration-300 group-hover:scale-110"
+                      />
                     </a>
                   );
                 })}
@@ -170,7 +169,7 @@ export default function Contact() {
                     value={formState.name}
                     onChange={handleChange}
                     required
-                    className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-text transition-colors placeholder:text-text-secondary/50 focus:border-accent/50 focus:outline-none"
+                    className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-base text-text transition-colors placeholder:text-text-secondary/50 focus:border-accent/50 focus:outline-none"
                     placeholder="Your name"
                   />
                 </div>
@@ -189,7 +188,7 @@ export default function Contact() {
                     value={formState.email}
                     onChange={handleChange}
                     required
-                    className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-text transition-colors placeholder:text-text-secondary/50 focus:border-accent/50 focus:outline-none"
+                    className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-base text-text transition-colors placeholder:text-text-secondary/50 focus:border-accent/50 focus:outline-none"
                     placeholder="you@example.com"
                   />
                 </div>

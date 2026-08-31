@@ -9,12 +9,12 @@ export const siteConfig = {
   ogImage: "/og-image.svg",
   email: "amandogra222@gmail.com",
   roles: ["Frontend Developer", "UI/UX Designer"],
-  heroHeadline: "Aman Dogra — Front-End Developer",
+  heroHeadline: "Aman Dogra, Front-End Developer",
   heroValue:
-    "I build fast, responsive interfaces with clean JavaScript — from API-driven apps to pixel-precise layouts.",
+    "I build fast, responsive interfaces with clean JavaScript, from API-driven apps to pixel-precise layouts.",
   heroSecondary:
-    "Recent work includes a live API-integrated app with touch-gesture navigation and a logic-driven calculator app — built and certified through 2,500+ hours of hands-on practice.",
-  about: `I build things and put them here rather than in a folder somewhere. This site is projects-first on purpose: every project below is a live demo you can actually use, hosted right on this domain. I'm certified through freeCodeCamp in responsive web design and JavaScript algorithms and data structures, and I keep building small, focused apps to get better at the fundamentals — clean layout, real data fetching, and interfaces that hold up on any screen.`,
+    "Recent work includes a live API-integrated app with touch-gesture navigation and a logic-driven calculator app, built and certified through 2,500+ hours of hands-on practice.",
+  about: `I build things and put them here rather than in a folder somewhere. This site is projects-first on purpose: every project below is a live demo you can actually use, hosted right on this domain. I'm certified through freeCodeCamp in responsive web design and JavaScript algorithms and data structures, and I keep building small, focused apps to get better at the fundamentals: clean layout, real data fetching, and interfaces that hold up on any screen.`,
   profileImage: "/profile.png",
   linkedinUrl: "https://www.linkedin.com/in/aman-dogra-a24609265",
 } as const;
@@ -34,7 +34,7 @@ export const socialLinks: SocialLink[] = [
   },
   {
     name: "GitHub",
-    url: "https://github.com/amandogra",
+    url: "https://github.com/amandogra01",
     icon: "github",
   },
   {

@@ -1,6 +1,13 @@
-import { Award } from "lucide-react";
+import { Award, Mail } from "lucide-react";
 import { siteConfig, socialLinks } from "@/data/site";
 import { certifications } from "@/data/certifications";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
+
+const socialIconMap = {
+  linkedin: LinkedinIcon,
+  github: GithubIcon,
+  email: Mail,
+};
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -39,19 +46,29 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex items-center gap-6">
-            {socialLinks.slice(0, 3).map((link) => (
-              <a
-                key={link.name}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-text-secondary transition-colors hover:text-accent"
-                data-cursor="hover"
-              >
-                {link.name}
-              </a>
-            ))}
+          <div className="flex items-center gap-5">
+            {socialLinks.slice(0, 3).map((link) => {
+              const Icon =
+                socialIconMap[link.icon as keyof typeof socialIconMap];
+              return (
+                <a
+                  key={link.name}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-1.5 text-sm text-text-secondary transition-colors hover:text-accent"
+                  aria-label={link.name}
+                  title={link.name}
+                  data-cursor="hover"
+                >
+                  <Icon
+                    size={16}
+                    className="transition-transform duration-300 group-hover:scale-110"
+                  />
+                  <span className="hidden sm:inline">{link.name}</span>
+                </a>
+              );
+            })}
           </div>
 
           <p className="text-sm text-text-secondary">
