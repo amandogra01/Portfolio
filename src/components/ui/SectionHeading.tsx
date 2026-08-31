@@ -35,12 +35,12 @@ export default function SectionHeading({
 
     gsap.fromTo(
       el.children,
-      { opacity: 0, y: 40 },
+      { opacity: 0, y: 24 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.8,
-        stagger: 0.1,
+        duration: 0.5,
+        stagger: 0.08,
         ease: "power3.out",
         scrollTrigger: {
           trigger: el,
@@ -60,7 +60,8 @@ export default function SectionHeading({
         className
       )}
     >
-      <span className="mb-4 inline-block font-mono text-xs font-medium tracking-[0.2em] text-accent uppercase">
+      <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/5 px-3 py-1 font-mono text-xs font-medium tracking-[0.2em] text-accent uppercase">
+        <span className="h-1.5 w-1.5 rounded-full bg-accent" />
         {label}
       </span>
       <h2 className="font-heading text-3xl font-bold tracking-tight text-text md:text-4xl lg:text-5xl">

@@ -12,12 +12,21 @@ import {
 import { siteConfig, socialLinks } from "@/data/site";
 import SectionHeading from "@/components/ui/SectionHeading";
 import MagneticButton from "@/components/ui/MagneticButton";
+import AmbientBackground from "@/components/ui/AmbientBackground";
 
 const socialIconMap = {
   linkedin: UserRound,
   github: Code2,
   email: Mail,
 };
+
+const contactOrbs = [
+  {
+    className:
+      "bottom-0 left-1/2 h-96 w-96 -translate-x-1/2 translate-y-1/2 bg-accent/5",
+    delay: 0,
+  },
+];
 
 export default function Contact() {
   const [formState, setFormState] = useState({
@@ -52,10 +61,7 @@ export default function Contact() {
       className="section-padding relative"
       aria-label="Contact"
     >
-      {/* Background accent glow */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute bottom-0 left-1/2 h-96 w-96 -translate-x-1/2 translate-y-1/2 rounded-full bg-accent/5 blur-3xl" />
-      </div>
+      <AmbientBackground orbs={contactOrbs} />
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <SectionHeading

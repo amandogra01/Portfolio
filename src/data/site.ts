@@ -4,24 +4,25 @@ export const siteConfig = {
   name: "Aman Dogra",
   title: "Aman Dogra | Frontend Developer & UI/UX Designer",
   description:
-    "Frontend developer and UI/UX designer with freeCodeCamp certifications. 6 years experience in program management, sales, and hotel operations. Open to remote roles.",
+    "Frontend developer and UI/UX designer building live, working projects with JavaScript, HTML, and CSS. freeCodeCamp certified.",
   url: "https://amandogra.dev",
   ogImage: "/og-image.svg",
   email: "amandogra222@gmail.com",
   roles: ["Frontend Developer", "UI/UX Designer"],
-  headline:
-    "Frontend developer and UI/UX designer. Certified in modern web development with a strong background in business and operations.",
-  about: `I completed professional training in frontend development and UI/UX design, including multiple freeCodeCamp certifications. Before tech, I worked for 6 years across program management, sales, and hotel operations at Home Fresh Ltd, Investors Clinic, and Young Monk. That experience helps me understand users, communicate clearly, and deliver work on time.`,
-  resumeUrl: "/dogra_cv.pdf",
+  heroHeadline: "Aman Dogra — Front-End Developer",
+  heroValue:
+    "I build fast, responsive interfaces with clean JavaScript — from API-driven apps to pixel-precise layouts.",
+  heroSecondary:
+    "Recent work includes a live API-integrated app with touch-gesture navigation and a logic-driven calculator app — built and certified through 2,500+ hours of hands-on practice.",
+  about: `I build things and put them here rather than in a folder somewhere. This site is projects-first on purpose: every project below is a live demo you can actually use, hosted right on this domain. I'm certified through freeCodeCamp in responsive web design and JavaScript algorithms and data structures, and I keep building small, focused apps to get better at the fundamentals — clean layout, real data fetching, and interfaces that hold up on any screen.`,
   profileImage: "/profile.png",
   linkedinUrl: "https://www.linkedin.com/in/aman-dogra-a24609265",
 } as const;
 
 export const navLinks: NavLink[] = [
+  { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
-  { label: "Certifications", href: "#certifications" },
-  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 

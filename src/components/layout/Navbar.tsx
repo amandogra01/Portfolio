@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/data/site";
 import { cn } from "@/lib/cn";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -115,31 +116,36 @@ export default function Navbar() {
             ))}
           </ul>
 
-          {/* CTA */}
-          <div className="hidden md:block">
-            <a
-              href="#contact"
-              className="glass rounded-full px-5 py-2.5 text-sm font-medium text-text transition-all duration-300 hover:border-accent/30 hover:text-accent"
-              data-cursor="hover"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick("#contact");
-              }}
-            >
-              Let&apos;s Talk
-            </a>
-          </div>
+          {/* Theme toggle + CTA + Mobile toggle */}
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
 
-          {/* Mobile Menu Toggle */}
-          <button
-            className="relative z-50 flex h-10 w-10 items-center justify-center rounded-lg text-text md:hidden"
-            onClick={() => setIsMobileOpen(!isMobileOpen)}
-            aria-label={isMobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMobileOpen}
-            data-cursor="hover"
-          >
-            {isMobileOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+            {/* CTA */}
+            <div className="hidden md:block">
+              <a
+                href="#contact"
+                className="glass rounded-full px-5 py-2.5 text-sm font-medium text-text transition-all duration-300 hover:border-accent/30 hover:text-accent"
+                data-cursor="hover"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick("#contact");
+                }}
+              >
+                Let&apos;s Talk
+              </a>
+            </div>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              className="relative z-50 flex h-10 w-10 items-center justify-center rounded-lg text-text md:hidden"
+              onClick={() => setIsMobileOpen(!isMobileOpen)}
+              aria-label={isMobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMobileOpen}
+              data-cursor="hover"
+            >
+              {isMobileOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </nav>
       </motion.header>
 

@@ -1,32 +1,19 @@
-export interface Skill {
-  name: string;
-  proficiency: number;
-}
-
-export interface SkillCategory {
+export interface SkillGroup {
   id: string;
   title: string;
-  description: string;
   icon: string;
-  skills: Skill[];
+  skills: string[];
 }
 
-export interface ExperienceItem {
+export interface Project {
   id: string;
-  role: string;
-  company: string;
-  period: string;
-  location?: string;
+  slug: string;
+  name: string;
   description: string;
-  highlights: string[];
-  type: "operations" | "sales" | "project-management" | "development";
-}
-
-export interface CareerMilestone {
-  id: string;
-  year: string;
-  title: string;
-  description: string;
+  tech: string[];
+  demoPath: string;
+  writeup: string;
+  icon: string;
 }
 
 export interface Certification {

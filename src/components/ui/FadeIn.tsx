@@ -15,22 +15,23 @@ interface FadeInProps {
 }
 
 const directionMap = {
-  up: { y: 60, x: 0 },
-  down: { y: -60, x: 0 },
-  left: { x: 60, y: 0 },
-  right: { x: -60, y: 0 },
+  up: { y: 36, x: 0 },
+  down: { y: -36, x: 0 },
+  left: { x: 36, y: 0 },
+  right: { x: -36, y: 0 },
   none: { x: 0, y: 0 },
 };
 
 /**
  * Generic scroll-triggered fade-in wrapper powered by GSAP ScrollTrigger.
+ * Tuned fast and understated: short travel distance, ~0.5s duration.
  */
 export default function FadeIn({
   children,
   className,
   delay = 0,
   direction = "up",
-  duration = 0.8,
+  duration = 0.5,
 }: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
 

@@ -17,11 +17,12 @@ export default function StructuredData() {
     knowsAbout: [
       "Frontend Development",
       "UI/UX Design",
-      "React",
       "JavaScript",
-      "HTML",
-      "CSS",
-      "Figma",
+      "HTML5",
+      "CSS3",
+      "Responsive Web Design",
+      "Fetch API",
+      "Git",
     ],
   };
 

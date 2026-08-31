@@ -1,39 +1,63 @@
+import { Award } from "lucide-react";
 import { siteConfig, socialLinks } from "@/data/site";
+import { certifications } from "@/data/certifications";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="border-t border-border bg-surface/50">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 py-12 md:flex-row lg:px-8">
-        <div className="text-center md:text-left">
-          <p className="font-heading text-lg font-bold text-text">
-            {siteConfig.name}
-            <span className="text-accent">.</span>
-          </p>
-          <p className="mt-1 text-sm text-text-secondary">
-            Frontend developer & UI/UX designer
-          </p>
-        </div>
-
-        <div className="flex items-center gap-6">
-          {socialLinks.slice(0, 3).map((link) => (
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        {/* Certifications — compact, secondary placement */}
+        <div className="flex flex-wrap items-center justify-center gap-2 border-b border-border py-6 md:justify-start">
+          <span className="mr-2 text-xs font-medium tracking-wider text-text-secondary uppercase">
+            Certified
+          </span>
+          {certifications.map((cert) => (
             <a
-              key={link.name}
-              href={link.url}
+              key={cert.id}
+              href={cert.credentialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-text-secondary transition-colors hover:text-accent"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs text-text-secondary transition-colors hover:border-accent/30 hover:text-accent"
               data-cursor="hover"
             >
-              {link.name}
+              <Award size={12} className="text-accent" />
+              {cert.issuer} &mdash; {cert.title}
             </a>
           ))}
         </div>
 
-        <p className="text-sm text-text-secondary">
-          &copy; {currentYear} {siteConfig.name}. All rights reserved.
-        </p>
+        <div className="flex flex-col items-center justify-between gap-6 py-12 md:flex-row">
+          <div className="text-center md:text-left">
+            <p className="font-heading text-lg font-bold text-text">
+              {siteConfig.name}
+              <span className="text-accent">.</span>
+            </p>
+            <p className="mt-1 text-sm text-text-secondary">
+              Frontend developer &amp; UI/UX designer
+            </p>
+          </div>
+
+          <div className="flex items-center gap-6">
+            {socialLinks.slice(0, 3).map((link) => (
+              <a
+                key={link.name}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-text-secondary transition-colors hover:text-accent"
+                data-cursor="hover"
+              >
+                {link.name}
+              </a>
+            ))}
+          </div>
+
+          <p className="text-sm text-text-secondary">
+            &copy; {currentYear} {siteConfig.name}. All rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   );

@@ -1,47 +1,102 @@
 @import "tailwindcss";
 
 /* ─── Design Tokens ─────────────────────────────────────────────── */
+/* Black-and-gold identity, matched to the profile photo (black blazer,
+   cream shirt, warm gold textured wall) — both palettes are warm neutrals
+   built around that same gold, not generic gray/white. */
+
+/* Text-on-accent is always dark, in both themes — gold is light-toned
+   whether the page is light or dark, so it never pairs with light text. */
 :root {
-  --background: #0a0a0a;
-  --surface: #111111;
-  --surface-elevated: #1a1a1a;
-  --accent: #00f5d4;
-  --accent-muted: rgba(0, 245, 212, 0.15);
-  --text: #ffffff;
-  --text-secondary: #a1a1aa;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.15);
-  --glass: rgba(17, 17, 17, 0.6);
-  --glass-border: rgba(255, 255, 255, 0.06);
+  --accent-contrast: #171208;
+}
+
+/* Light palette (default) */
+:root {
+  --bg: #faf6ec;
+  --surface: #fffef9;
+  --surface-elevated: #f3ecda;
+  --accent: #a67c00;
+  --accent-hover: #8c6900;
+  --accent-muted: rgba(166, 124, 0, 0.1);
+  --text-primary: #1c1710;
+  --text-secondary: #6b6152;
+  --border: #e8ddc4;
+  --border-hover: #d9c89e;
+  --shadow-card: 0 1px 3px rgba(28, 23, 16, 0.08);
+}
+
+/* Dark palette — system preference, before explicit choice is known */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0a08;
+    --surface: #17140e;
+    --surface-elevated: #221d14;
+    --accent: #d4af37;
+    --accent-hover: #e5c158;
+    --accent-muted: rgba(212, 175, 55, 0.15);
+    --text-primary: #f5f0e1;
+    --text-secondary: #a79b85;
+    --border: #2e2818;
+    --border-hover: #453c24;
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* Dark palette — explicit user choice (wins over system in both directions) */
+:root[data-theme="dark"] {
+  --bg: #0b0a08;
+  --surface: #17140e;
+  --surface-elevated: #221d14;
+  --accent: #d4af37;
+  --accent-hover: #e5c158;
+  --accent-muted: rgba(212, 175, 55, 0.15);
+  --text-primary: #f5f0e1;
+  --text-secondary: #a79b85;
+  --border: #2e2818;
+  --border-hover: #453c24;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--bg);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-muted: var(--accent-muted);
-  --color-text: var(--text);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-text: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
   --color-border: var(--border);
   --color-border-hover: var(--border-hover);
-  --color-glass: var(--glass);
-  --color-glass-border: var(--glass-border);
-  --font-heading: var(--font-space-grotesk);
+  --font-heading: var(--font-bricolage);
   --font-body: var(--font-inter);
 }
 
 .font-heading {
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
 }
 
 .font-body {
   font-family: var(--font-inter), system-ui, sans-serif;
 }
 
+/* ─── Theme Transition ──────────────────────────────────────────── */
+/* Scoped to color-bearing properties so it doesn't fight component-level
+   hover/motion transitions, which stay in control via higher specificity. */
+*,
+*::before,
+*::after {
+  transition: background-color 180ms ease, border-color 180ms ease,
+    color 180ms ease, fill 180ms ease, stroke 180ms ease,
+    box-shadow 180ms ease;
+}
+
 /* ─── Base Styles ───────────────────────────────────────────────── */
 html {
   scroll-behavior: auto; /* Lenis handles smooth scroll */
+  color-scheme: light dark;
 }
 
 html.lenis,
@@ -62,8 +117,8 @@ html.lenis body {
 }
 
 body {
-  background: var(--background);
-  color: var(--text);
+  background: var(--bg);
+  color: var(--text-primary);
   font-family: var(--font-inter), system-ui, sans-serif;
   overflow-x: hidden;
   cursor: none;
@@ -76,8 +131,8 @@ body {
 }
 
 ::selection {
-  background: rgba(0, 245, 212, 0.3);
-  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--text-primary);
 }
 
 /* ─── Typography ────────────────────────────────────────────────── */
@@ -87,7 +142,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
 }
 
 /* ─── Scrollbar ─────────────────────────────────────────────────── */
@@ -96,7 +151,7 @@ h6 {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -108,24 +163,33 @@ h6 {
   background: var(--text-secondary);
 }
 
-/* ─── Glassmorphism Utility ─────────────────────────────────────── */
+/* ─── Card / Surface Utility ────────────────────────────────────── */
+/* Solid surface + hairline border + soft shadow — not glassmorphism.
+   Kept the .glass class name since it's referenced across ~10 components;
+   only the nav (.glass-strong) actually uses blur. */
 .glass {
-  background: var(--glass);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  /* Soft drop shadow plus a faint top-edge highlight for a slight bevel —
+     keeps flat surfaces from reading as completely two-dimensional. */
+  box-shadow: var(--shadow-card),
+    inset 0 1px 0 color-mix(in srgb, white 6%, transparent);
 }
 
 .glass-strong {
-  background: rgba(17, 17, 17, 0.85);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
   backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
 }
 
 /* ─── Gradient Text ─────────────────────────────────────────────── */
 .gradient-text {
-  background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--text-primary) 0%,
+    var(--accent) 100%
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -133,8 +197,8 @@ h6 {
 
 /* ─── Accent Glow ───────────────────────────────────────────────── */
 .accent-glow {
-  box-shadow: 0 0 40px rgba(0, 245, 212, 0.15),
-    0 0 80px rgba(0, 245, 212, 0.05);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 15%, transparent),
+    0 0 80px color-mix(in srgb, var(--accent) 5%, transparent);
 }
 
 /* ─── Section Spacing ───────────────────────────────────────────── */

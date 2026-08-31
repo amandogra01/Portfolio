@@ -1,114 +1,105 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Code2, Palette, Wrench } from "lucide-react";
-import { skillCategories } from "@/data/skills";
+import { useRef, useEffect } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Code2, LayoutGrid, Zap, Wrench, type LucideIcon } from "lucide-react";
+import { skillGroups } from "@/data/skills";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GlassCard from "@/components/ui/GlassCard";
+import AmbientBackground from "@/components/ui/AmbientBackground";
 
-const iconMap = {
+gsap.registerPlugin(ScrollTrigger);
+
+const iconMap: Record<string, LucideIcon> = {
   code: Code2,
-  palette: Palette,
+  layout: LayoutGrid,
+  zap: Zap,
   wrench: Wrench,
 };
 
-export default function Skills() {
-  const [activeCategory, setActiveCategory] = useState(skillCategories[0].id);
+const skillsOrbs = [
+  { className: "top-0 left-1/4 h-72 w-72 bg-accent/5", delay: 1 },
+  { className: "right-0 bottom-0 h-64 w-64 bg-accent/6", delay: 4 },
+];
 
-  const current = skillCategories.find((c) => c.id === activeCategory)!;
-  const Icon = iconMap[current.icon as keyof typeof iconMap];
+export default function Skills() {
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const cards = el.querySelectorAll(".skill-group");
+    gsap.fromTo(
+      cards,
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        stagger: 0.08,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+      }
+    );
+  }, []);
 
   return (
     <section
       id="skills"
-      className="section-padding relative bg-surface/30"
+      className="section-padding relative overflow-hidden bg-surface/30"
       aria-label="Skills"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <AmbientBackground orbs={skillsOrbs} />
+
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <SectionHeading
           label="Skills"
           title="Technical skills"
-          description="Frontend development and UI/UX design skills from my training and certifications."
+          description="The languages, tools, and fundamentals behind the projects above."
         />
 
-        {/* Category Tabs */}
-        <div className="mb-10 flex flex-wrap gap-3">
-          {skillCategories.map((cat) => {
-            const CatIcon = iconMap[cat.icon as keyof typeof iconMap];
-            const isActive = activeCategory === cat.id;
+        <div
+          ref={gridRef}
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {skillGroups.map((group) => {
+            const Icon = iconMap[group.icon];
             return (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 ${
-                  isActive
-                    ? "bg-accent text-background shadow-[0_0_20px_rgba(0,245,212,0.2)]"
-                    : "glass text-text-secondary hover:text-text"
-                }`}
-                data-cursor="hover"
-              >
-                <CatIcon size={16} />
-                {cat.title}
-              </button>
+              <GlassCard key={group.id} className="skill-group">
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10">
+                    <Icon size={17} className="text-accent" />
+                  </div>
+                  <h3 className="font-heading text-sm font-semibold text-text">
+                    {group.title}
+                  </h3>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-full bg-surface-elevated px-2.5 py-1 text-xs text-text-secondary"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </GlassCard>
             );
           })}
         </div>
-
-        {/* Skills Grid */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeCategory}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.4 }}
-          >
-            <div className="mb-8 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10">
-                <Icon size={20} className="text-accent" />
-              </div>
-              <div>
-                <h3 className="font-heading text-lg font-semibold text-text">
-                  {current.title}
-                </h3>
-                <p className="text-sm text-text-secondary">
-                  {current.description}
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {current.skills.map((skill, i) => (
-                <GlassCard
-                  key={skill.name}
-                  className="group cursor-default"
-                >
-                  <div className="mb-3 flex items-center justify-between">
-                    <span className="font-medium text-text">{skill.name}</span>
-                    <span className="font-mono text-xs text-accent">
-                      {skill.proficiency}%
-                    </span>
-                  </div>
-
-                  {/* Proficiency bar */}
-                  <div className="h-1.5 overflow-hidden rounded-full bg-surface-elevated">
-                    <motion.div
-                      className="h-full rounded-full bg-gradient-to-r from-accent/80 to-accent"
-                      initial={{ width: 0 }}
-                      animate={{ width: `${skill.proficiency}%` }}
-                      transition={{
-                        duration: 1,
-                        delay: i * 0.08,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                    />
-                  </div>
-                </GlassCard>
-              ))}
-            </div>
-          </motion.div>
-        </AnimatePresence>
       </div>
     </section>
   );

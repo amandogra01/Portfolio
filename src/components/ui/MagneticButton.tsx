@@ -18,7 +18,7 @@ interface MagneticButtonProps {
 
 const variantStyles = {
   primary:
-    "bg-accent text-background hover:shadow-[0_0_30px_rgba(0,245,212,0.3)] border-transparent",
+    "bg-accent text-accent-contrast hover:bg-accent-hover hover:shadow-[0_0_30px_color-mix(in_srgb,var(--accent)_30%,transparent)] border-transparent",
   secondary:
     "glass text-text hover:border-accent/30 hover:text-accent border-border",
   ghost: "text-text-secondary hover:text-accent border-transparent bg-transparent",

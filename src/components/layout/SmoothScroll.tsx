@@ -43,7 +43,29 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
+    // Intercept same-page hash links (e.g. Hero CTAs) so they scroll through
+    // Lenis instead of jumping instantly — nav buttons already call
+    // scrollIntoView directly and are unaffected since they aren't <a> tags.
+    const handleAnchorClick = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement).closest(
+        'a[href^="#"]'
+      ) as HTMLAnchorElement | null;
+      if (!anchor) return;
+
+      const hash = anchor.getAttribute("href");
+      if (!hash || hash === "#") return;
+
+      const target = document.querySelector(hash);
+      if (!target) return;
+
+      e.preventDefault();
+      lenis.scrollTo(target as HTMLElement, { offset: -80 });
+    };
+
+    document.addEventListener("click", handleAnchorClick);
+
     return () => {
+      document.removeEventListener("click", handleAnchorClick);
       gsap.ticker.remove(raf);
       lenis.destroy();
     };
